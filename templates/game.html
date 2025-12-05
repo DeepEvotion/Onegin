@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Викторина — Проверьте свои знания{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding: 2rem 1.5rem;">
+    <div class="container">
+        <h1 class="hero-title">Викторина</h1>
+        <p class="hero-subtitle">Проверьте свои знания о романе «Евгений Онегин»</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="quiz-container">
+            <!-- Стартовый экран -->
+            <div id="quiz-start" class="quiz-start">
+                <h2>Готовы проверить свои знания?</h2>
+                <p>Викторина содержит 12 вопросов разной сложности о романе А.С. Пушкина «Евгений Онегин» и его главном герое.</p>
+                
+                <div class="quiz-rules">
+                    <h4>Правила:</h4>
+                    <ul>
+                        <li>Выберите один правильный ответ из четырёх вариантов</li>
+                        <li>После ответа вы увидите, правильно ли ответили</li>
+                        <li>За каждый правильный ответ — 1 балл</li>
+                        <li>В конце вы узнаете свой результат и получите оценку</li>
+                    </ul>
+                </div>
+                
+                <button class="btn" onclick="startQuiz()">Начать викторину</button>
+            </div>
+
+            <!-- Экран вопроса -->
+            <div id="quiz-question" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                
+                <p class="question-counter" id="question-counter">Вопрос 1 из 12</p>
+                <p id="question-difficulty" style="text-align: center; color: var(--secondary); font-size: 0.9rem; margin-bottom: 0.5rem;"></p>
+                
+                <h3 class="question-text" id="question-text"></h3>
+                
+                <ul class="options-list" id="options-list"></ul>
+                
+                <div class="feedback" id="feedback">
+                    <p id="feedback-text"></p>
+                    <p id="feedback-source" style="font-size: 0.85rem; margin-top: 0.5rem; color: var(--primary);"></p>
+                </div>
+                
+                <button class="btn" id="next-btn" style="display: none; margin-top: 1rem;" onclick="nextQuestion()">
+                    Следующий вопрос
+                </button>
+            </div>
+
+            <!-- Экран результатов -->
+            <div id="quiz-results" class="quiz-results" style="display: none;">
+                <h2>Результаты</h2>
+                <div class="score-display" id="score-display">0/12</div>
+                <p class="score-text" id="score-text"></p>
+                
+                <div class="result-interpretation" id="result-interpretation"></div>
+                
+                <button class="btn" onclick="restartQuiz()">Пройти ещё раз</button>
+                <a href="{{ url_for('profile') }}" class="btn btn-secondary" style="margin-left: 1rem;">Изучить материал</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

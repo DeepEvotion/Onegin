@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Сайт о Евгении Онегине - главном герое романа А.С. Пушкина">
+    <meta name="keywords" content="Евгений Онегин, Пушкин, русская литература, XIX век">
+    <title>{% block title %}Евгений Онегин{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-logo">
+                <span class="logo-text">Евгений Онегин</span>
+            </a>
+            <button class="nav-toggle" aria-label="Меню">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('index') }}" class="nav-link">Главная</a></li>
+                <li><a href="{{ url_for('profile') }}" class="nav-link">Образ героя</a></li>
+                <li><a href="{{ url_for('relations') }}" class="nav-link">Взаимоотношения</a></li>
+                <li><a href="{{ url_for('plot') }}" class="nav-link">Сюжет</a></li>
+                <li><a href="{{ url_for('game') }}" class="nav-link nav-link-accent">Викторина</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <p class="footer-quote">
+                    «Мы все учились понемногу<br>
+                    Чему-нибудь и как-нибудь»
+                </p>
+                <p class="footer-author">— А.С. Пушкин, «Евгений Онегин»</p>
+            </div>
+            <div class="footer-info">
+                <p>Учебный проект по литературе</p>
+                <p>По материалам критиков: Ю.М. Лотман, В.Г. Белинский, А.Н. Архангельский</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.querySelector('.nav-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+            this.classList.toggle('active');
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

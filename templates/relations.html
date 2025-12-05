@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Взаимоотношения Онегина — Татьяна, Ленский, Ольга{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding: 2rem 1.5rem;">
+    <div class="container">
+        <h1 class="hero-title">Взаимоотношения Онегина</h1>
+        <p class="hero-subtitle">Связи с другими персонажами романа</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Схема связей -->
+        <div class="relations-diagram">
+            <h2 style="margin-bottom: 1.5rem;">Схема взаимоотношений</h2>
+            <svg viewBox="0 0 500 300" style="max-width: 500px; width: 100%;">
+                <!-- Линии связей -->
+                <line x1="250" y1="80" x2="100" y2="220" stroke="#D4AF37" stroke-width="3" stroke-dasharray="5,5"/>
+                <line x1="250" y1="80" x2="400" y2="220" stroke="#800020" stroke-width="3"/>
+                <line x1="250" y1="80" x2="250" y2="220" stroke="#8B4513" stroke-width="3"/>
+                <line x1="400" y1="220" x2="250" y2="220" stroke="#C4A77D" stroke-width="2" stroke-dasharray="3,3"/>
+                
+                <!-- Онегин (центр) -->
+                <circle cx="250" cy="60" r="40" fill="#8B4513"/>
+                <text x="250" y="65" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Онегин</text>
+                
+                <!-- Татьяна -->
+                <circle cx="100" cy="240" r="35" fill="#800020"/>
+                <text x="100" y="245" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Татьяна</text>
+                <text x="140" y="160" fill="#800020" font-size="10" font-style="italic">любовь</text>
+                
+                <!-- Ленский -->
+                <circle cx="250" cy="240" r="35" fill="#D4AF37"/>
+                <text x="250" y="245" text-anchor="middle" fill="#2C1810" font-size="11" font-weight="bold">Ленский</text>
+                <text x="280" y="160" fill="#8B4513" font-size="10" font-style="italic">дружба</text>
+                
+                <!-- Ольга -->
+                <circle cx="400" cy="240" r="35" fill="#C4A77D"/>
+                <text x="400" y="245" text-anchor="middle" fill="#2C1810" font-size="11" font-weight="bold">Ольга</text>
+                <text x="360" y="160" fill="#800020" font-size="10" font-style="italic">флирт</text>
+                
+                <!-- Связь Ленский-Ольга -->
+                <text x="325" y="260" fill="#C4A77D" font-size="9" font-style="italic">невеста</text>
+            </svg>
+        </div>
+
+        <!-- Карточки персонажей -->
+        <div class="character-cards">
+            {% for key, char in relations.items() %}
+            <article class="character-card" id="{{ key }}">
+                <div class="character-header">
+                    <h3 class="character-name">{{ char.name }}</h3>
+                    <p class="character-type">{{ char.relationship_type }}</p>
+                </div>
+                <div class="character-body">
+                    <p>{{ char.description }}</p>
+                    
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 1rem; color: var(--primary);">Ключевые сцены</h4>
+                    
+                    {% for scene in char.key_scenes[:3] %}
+                    <div class="scene-item">
+                        <p class="scene-title">{{ scene.title }} <span style="color: var(--secondary);">(Глава {{ scene.chapter }})</span></p>
+                        <p style="font-size: 0.9rem;">{{ scene.description }}</p>
+                        <blockquote class="quote-block" style="margin-top: 0.75rem; font-size: 0.9rem;">
+                            {{ scene.quote | replace('\n', '<br>') | safe }}
+                        </blockquote>
+                    </div>
+                    {% endfor %}
+                    
+                    {% if char.key_scenes | length > 3 %}
+                    <details style="margin-top: 1rem;">
+                        <summary style="cursor: pointer; color: var(--accent); font-weight: 600;">
+                            Показать ещё {{ char.key_scenes | length - 3 }} сцен(ы)
+                        </summary>
+                        {% for scene in char.key_scenes[3:] %}
+                        <div class="scene-item" style="margin-top: 1rem;">
+                            <p class="scene-title">{{ scene.title }} <span style="color: var(--secondary);">(Глава {{ scene.chapter }})</span></p>
+                            <p style="font-size: 0.9rem;">{{ scene.description }}</p>
+                            <blockquote class="quote-block" style="margin-top: 0.75rem; font-size: 0.9rem;">
+                                {{ scene.quote | replace('\n', '<br>') | safe }}
+                            </blockquote>
+                        </div>
+                        {% endfor %}
+                    </details>
+                    {% endif %}
+                    
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: var(--light); border-radius: 4px;">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Анализ</h4>
+                        <p style="font-size: 0.95rem;">{{ char.analysis }}</p>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

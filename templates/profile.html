@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Образ Евгения Онегина — Внутренний мир героя{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding: 2rem 1.5rem;">
+    <div class="container">
+        <h1 class="hero-title">Образ Евгения Онегина</h1>
+        <p class="hero-subtitle">Внешность, психология и эволюция характера</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="profile-grid">
+            <div class="profile-main">
+                <!-- Внешность -->
+                <div class="profile-section">
+                    <h2>Внешность</h2>
+                    <p>{{ profile.appearance.description }}</p>
+                    
+                    <div class="accordion">
+                        {% for quote in profile.appearance.quotes %}
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                Цитата из главы {{ quote.chapter }}, строфа {{ quote.stanza }}
+                            </div>
+                            <div class="accordion-content">
+                                <blockquote class="quote-block">
+                                    {{ quote.text | replace('\n', '<br>') | safe }}
+                                </blockquote>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Психологический портрет -->
+                <div class="profile-section">
+                    <h2>Психологический портрет</h2>
+                    <p>{{ profile.psychology.analysis }}</p>
+                    
+                    <h4>Основные черты характера:</h4>
+                    <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                        {% for trait in profile.psychology.traits %}
+                        <li>{{ trait }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Эволюция характера -->
+                <div class="profile-section">
+                    <h2>Эволюция характера</h2>
+                    
+                    {% for stage in profile.evolution %}
+                    <div style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border);">
+                        <h3 style="color: var(--accent);">{{ stage.stage }}</h3>
+                        <p class="quote-source" style="margin-bottom: 0.5rem;">{{ stage.chapter_range }}</p>
+                        <p>{{ stage.description }}</p>
+                        
+                        <blockquote class="quote-block">
+                            {{ stage.quote | replace('\n', '<br>') | safe }}
+                        </blockquote>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Боковая панель с критиками -->
+            <aside class="profile-sidebar">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Мнения критиков</h3>
+                
+                {% for key, critic in profile.psychology.critics.items() %}
+                <div class="critic-card">
+                    <p class="critic-name">{{ critic.name }}</p>
+                    <p style="font-style: italic; font-size: 0.95rem;">«{{ critic.quote }}»</p>
+                    <p class="quote-source">— {{ critic.work }}</p>
+                </div>
+                {% endfor %}
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Аккордеон
+document.querySelectorAll('.accordion-header').forEach(header => {
+    header.addEventListener('click', function() {
+        const item = this.parentElement;
+        const isActive = item.classList.contains('active');
+        
+        // Закрыть все
+        document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+        
+        // Открыть текущий, если был закрыт
+        if (!isActive) {
+            item.classList.add('active');
+        }
+    });
+});
+</script>
+{% endblock %}

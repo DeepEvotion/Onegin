@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Евгений Онегин — Главный герой романа А.С. Пушкина{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1 class="hero-title">Евгений Онегин</h1>
+        <p class="hero-subtitle">«Лишний человек» русской литературы</p>
+        
+        <blockquote class="hero-quote">
+            «Онегин, добрый мой приятель,<br>
+            Родился на брегах Невы,<br>
+            Где, может быть, родились вы<br>
+            Или блистали, мой читатель...»
+            <p class="hero-quote-source">— Глава первая, строфа II</p>
+        </blockquote>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Исследуйте образ героя</h2>
+        
+        <div class="cards-grid">
+            <article class="card">
+                <div class="card-icon">🎭</div>
+                <h3 class="card-title">Образ героя</h3>
+                <p class="card-text">
+                    Внешность, внутренний мир и психологический портрет Онегина. 
+                    Анализ образа с опорой на текст и мнения критиков: Лотмана, Белинского, Архангельского.
+                </p>
+                <a href="{{ url_for('profile') }}" class="card-link">Подробнее →</a>
+            </article>
+            
+            <article class="card">
+                <div class="card-icon">💕</div>
+                <h3 class="card-title">Взаимоотношения</h3>
+                <p class="card-text">
+                    Отношения Онегина с Татьяной Лариной, Владимиром Ленским и Ольгой. 
+                    Ключевые сцены и их значение в раскрытии характера героя.
+                </p>
+                <a href="{{ url_for('relations') }}" class="card-link">Подробнее →</a>
+            </article>
+            
+            <article class="card">
+                <div class="card-icon">📖</div>
+                <h3 class="card-title">Сюжетные линии</h3>
+                <p class="card-text">
+                    Хронология событий романа: от приезда в деревню до трагической развязки. 
+                    Причинно-следственные связи и эволюция героя.
+                </p>
+                <a href="{{ url_for('plot') }}" class="card-link">Подробнее →</a>
+            </article>
+            
+            <article class="card">
+                <div class="card-icon">🎯</div>
+                <h3 class="card-title">Викторина</h3>
+                <p class="card-text">
+                    Проверьте свои знания о романе «Евгений Онегин» и его главном герое. 
+                    Интерактивная игра с вопросами разной сложности.
+                </p>
+                <a href="{{ url_for('game') }}" class="card-link">Играть →</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: var(--light); padding: 3rem 0;">
+    <div class="container">
+        <h2 class="section-title">О романе</h2>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p>
+                «Евгений Онегин» — роман в стихах Александра Сергеевича Пушкина, 
+                написанный в 1823—1830 годах. Одно из самых значительных произведений 
+                русской словесности, которое В.Г. Белинский назвал «энциклопедией русской жизни».
+            </p>
+            <p>
+                Главный герой романа — молодой петербургский дворянин Евгений Онегин — 
+                стал родоначальником типа «лишнего человека» в русской литературе. 
+                Его образ оказал огромное влияние на последующую литературную традицию.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
